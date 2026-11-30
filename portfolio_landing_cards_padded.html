@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Создание сайтов под ключ для бизнеса: продуманный дизайн, удобная структура и адаптация под смартфоны.">
+  <meta name="theme-color" content="#e9e6dc">
+  <title>Сайты под ключ — ваше имя</title>
+  <style>
+    :root {
+      --paper: #e9e6dc;
+      --ink: #202820;
+      --muted: #62685c;
+      --green: #344b3c;
+      --lime: #c9d66b;
+      --orange: #d87545;
+      --line: rgba(32,40,32,.18);
+      --white: #f7f5ee;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    img, svg, video { max-width: 100%; height: auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 25px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 13px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .nav { display: flex; gap: 25px; font-size: 13px; color: var(--muted); }
+    .hero {
+      min-height: 620px; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: clamp(28px, 4vw, 54px); align-items: center; padding: 76px 0 84px;
+    }
+    .hero > * { min-width: 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--green);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+    h1 {
+      max-width: 720px; margin: 24px 0; font-size: clamp(48px, 7.3vw, 88px);
+      line-height: .98; letter-spacing: -.065em; font-weight: 750;
+    }
+    h1 em { color: var(--green); font-style: normal; }
+    .lead { max-width: 570px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center;
+      padding: 15px 21px; border-radius: 3px; font-size: 13px; font-weight: 750;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .primary { background: var(--green); color: var(--white); }
+    .secondary { border: 1px solid var(--line); }
+    .visual {
+      position: relative; width: 100%; min-height: 420px; background: var(--green);
+      overflow: hidden; padding: 25px; color: var(--white);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .visual:before {
+      content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%;
+      background: var(--lime); right: -95px; top: 70px;
+    }
+    .visual:after {
+      content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%;
+      background: var(--orange); left: 30px; bottom: 55px; mix-blend-mode: screen; opacity: .9;
+    }
+    .visual-top, .visual-bottom, .mock { position: relative; z-index: 1; }
+    .visual-top { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .mock {
+      align-self: center; width: 82%; padding: 22px; background: var(--paper); color: var(--ink);
+      box-shadow: 0 25px 60px rgba(0,0,0,.22); transform: rotate(-5deg);
+    }
+    .mock-line { height: 7px; width: 34%; background: var(--orange); margin-bottom: 18px; }
+    .mock h2 { font-size: clamp(25px, 3vw, 38px); line-height: 1; letter-spacing: -.06em; margin: 0 0 13px; }
+    .mock p { font-size: 11px; color: var(--muted); max-width: 190px; }
+    .mock-pill { display: inline-block; margin-top: 12px; background: var(--green); color: white; padding: 8px 12px; font-size: 9px; }
+    .visual-bottom { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    section { padding: 88px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 48px; align-items: end; margin-bottom: 52px; }
+    .kicker { color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 10px 0 0; font-size: clamp(34px, 5vw, 56px); letter-spacing: -.055em; line-height: 1.02; }
+    .section-note { max-width: 330px; color: var(--muted); font-size: 14px; }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service {
+      min-height: 230px; padding: 25px; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .num { color: var(--orange); font-size: 12px; font-weight: 800; }
+    .service h3 { font-size: 22px; line-height: 1.1; letter-spacing: -.04em; margin: 35px 0 10px; }
+    .service p { margin: 0; color: var(--muted); font-size: 13px; }
+    .process { background: var(--green); color: var(--white); }
+    .process .kicker { color: var(--lime); }
+    .process .section-note { color: rgba(255,255,255,.72); max-width: 285px; margin: 0 0 4px 36px; line-height: 1.65; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 10px; }
+    .step { border-top: 1px solid rgba(255,255,255,.3); padding-top: 18px; }
+    .step b { color: var(--lime); font-size: 12px; }
+    .step h3 { font-size: 19px; margin: 28px 0 8px; }
+    .step p { color: rgba(255,255,255,.65); font-size: 13px; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+    .about-mark {
+      min-height: 270px; background: var(--lime); display: flex; align-items: center;
+      justify-content: center; font-size: 100px; color: var(--green); font-weight: 800;
+      letter-spacing: -.1em;
+    }
+    .about-copy { max-width: 620px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .contact {
+      background: var(--orange); padding: 70px; display: grid;
+      grid-template-columns: 1fr 1fr; gap: 35px; align-items: end;
+    }
+    .contact h2 { max-width: 500px; }
+    .contact p { max-width: 390px; font-size: 14px; }
+    .contact-fields { border-top: 1px solid rgba(32,40,32,.35); padding-top: 15px; min-width: 0; }
+    .field { padding: 13px 0; border-bottom: 1px solid rgba(32,40,32,.35); font-size: 13px; }
+    .field span { color: rgba(32,40,32,.65); display: inline-block; width: 92px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 24px 0; color: var(--muted); font-size: 11px; }
+    /* Tablet: сохраняем две колонки там, где хватает ширины */
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 40px, 760px); }
+      .hero { min-height: auto; grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr); gap: 26px; padding: 64px 0 70px; }
+      h1 { font-size: clamp(43px, 6.2vw, 64px); }
+      .visual { min-height: 360px; padding: 20px; }
+      .mock { width: 90%; padding: 18px; }
+      .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service:last-child { grid-column: 1 / -1; min-height: 170px; }
+      .about-grid { grid-template-columns: .75fr 1.25fr; gap: 32px; }
+      .about-mark { min-height: 230px; font-size: clamp(58px, 9vw, 90px); }
+      .contact { padding: 44px; gap: 28px; }
+    }
+    /* Телефоны и узкие планшеты */
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      header { padding: 18px 0; align-items: flex-start; gap: 14px; }
+      .brand { font-size: 11px; letter-spacing: .09em; }
+      .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 13px; font-size: 11px; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding: 48px 0 54px; gap: 30px; }
+      .hero > div:first-child { order: 1; }
+      .hero .visual { order: 2; }
+      h1 { font-size: clamp(42px, 11vw, 62px); margin: 20px 0; }
+      .lead { font-size: 15px; line-height: 1.65; }
+      .actions { margin-top: 24px; }
+      .btn { min-height: 48px; padding: 13px 16px; }
+      .visual { min-height: clamp(280px, 75vw, 360px); padding: 18px; }
+      .visual:before { width: 250px; height: 250px; right: -85px; top: 55px; }
+      .visual:after { width: 135px; height: 135px; left: 18px; bottom: 45px; }
+      .mock { width: min(88%, 330px); padding: 18px; transform: rotate(-3deg); }
+      .mock h2 { font-size: clamp(25px, 7vw, 34px); }
+      section { padding: 54px 0; }
+      .section-head { display: block; margin-bottom: 28px; }
+      .process .section-head { padding-left: 24px; padding-right: 24px; }
+      .process .section-note { margin: 18px 0 0; max-width: 420px; }
+      .services { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .service, .service:last-child { grid-column: auto; min-height: 165px; padding: 21px; }
+      .service h3 { margin-top: 24px; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+      .about-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .about-mark { min-height: 165px; font-size: 68px; }
+      .about-copy { font-size: 15px; }
+      .contact { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; gap: 24px; }
+      .contact h2 { font-size: clamp(34px, 9vw, 48px); }
+      .field { display: flex; flex-wrap: wrap; gap: 8px; }
+      .field span { width: 76px; flex: 0 0 76px; }
+      footer { flex-direction: column; gap: 7px; padding: 20px 0; }
+    }
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 26px); }
+      header { flex-direction: column; }
+      .nav { justify-content: flex-start; }
+      .steps { grid-template-columns: minmax(0, 1fr); }
+      .actions { flex-direction: column; }
+      .actions .btn { width: 100%; }
+      .visual { min-height: 270px; }
+      .visual-top, .visual-bottom { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">ВАШЕ ИМЯ / WEB</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#process">Процесс</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="border:0;padding-top:70px">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Сайты для бизнеса под ключ</div>
+          <h1>Ваш бизнес.<br><em>Сильное</em> первое впечатление.</h1>
+          <p class="lead">Создаю современные сайты под ключ — от идеи и структуры до готовой страницы в интернете. Помогаю понятно представить ваш продукт, показать преимущества и привести посетителя к заявке.</p>
+          <div class="actions">
+            <a class="btn primary" href="#contacts">Обсудить проект ↗</a>
+            <a class="btn secondary" href="#services">Что я делаю</a>
+          </div>
+        </div>
+        <div class="visual" aria-label="Абстрактная композиция с макетом сайта">
+          <div class="visual-top"><span>Digital presence</span><span>№ 001</span></div>
+          <div class="mock">
+            <div class="mock-line"></div>
+            <h2>Make your<br>business visible.</h2>
+            <p>Чёткая структура. Выразительный дизайн. Удобный сайт.</p>
+            <span class="mock-pill">LET'S BUILD</span>
+          </div>
+          <div class="visual-bottom">От идеи до запуска — в одном месте</div>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="section-head">
+          <div><div class="kicker">01 / Услуги</div><h2>Всё необходимое<br>для запуска сайта.</h2></div>
+          <p class="section-note">Не просто красивая страница, а удобный инструмент, который помогает клиенту разобраться в предложении и связаться с вами.</p>
+        </div>
+        <div class="services">
+          <article class="service"><span class="num">01 — STRATEGY</span><div><h3>Структура и смысл</h3><p>Продумываю блоки, последовательность информации и путь посетителя к обращению.</p></div></article>
+          <article class="service"><span class="num">02 — DESIGN</span><div><h3>Дизайн и разработка</h3><p>Создаю цельный визуальный стиль и собираю страницу с вниманием к деталям.</p></div></article>
+          <article class="service"><span class="num">03 — LAUNCH</span><div><h3>Публикация сайта</h3><p>Настраиваю отображение на смартфонах и компьютерах, помогаю разместить сайт в интернете.</p></div></article>
+        </div>
+      </section>
+
+      <section class="process" id="process">
+        <div class="section-head">
+          <div><div class="kicker">02 / Как работаю</div><h2>Понятно на каждом<br>этапе.</h2></div>
+          <p class="section-note">Вы заранее знаете, что происходит на каждом этапе и что получите.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><b>01</b><h3>Знакомство</h3><p>Обсуждаем задачу, аудиторию и особенности бизнеса.</p></div>
+          <div class="step"><b>02</b><h3>План</h3><p>Согласовываем структуру, содержание и направление дизайна.</p></div>
+          <div class="step"><b>03</b><h3>Создание</h3><p>Разрабатываю страницу и проверяю её на разных экранах.</p></div>
+          <div class="step"><b>04</b><h3>Запуск</h3><p>Публикую готовый сайт и передаю ссылку.</p></div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="about-grid">
+          <div class="about-mark">ВАШ<br>ЗНАК</div>
+          <div>
+            <div class="kicker">03 / Обо мне</div>
+            <h2>Внимание к задаче.<br>Уважение к деталям.</h2>
+            <p class="about-copy">Я занимаюсь созданием сайтов под ключ для предпринимателей и компаний, которым важно достойно представить себя в интернете. В работе соединяю продуманную структуру, выразительный дизайн и понятную подачу. Моя цель — сделать сайт, который выглядит убедительно, удобно работает на телефоне и помогает посетителю сделать следующий шаг.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacts" style="border:0;padding-bottom:70px">
+        <div class="contact">
+          <div>
+            <div class="kicker">04 / Контакты</div>
+            <h2>Есть идея?<br>Давайте обсудим.</h2>
+            <p>Расскажите о своей задаче — обсудим, какой сайт подойдёт вашему бизнесу и с чего лучше начать.</p>
+          </div>
+          <div class="contact-fields">
+            <div class="field"><span>Имя</span> ____________________</div>
+            <div class="field"><span>Телефон</span> ____________________</div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>© 2026 — ВАШЕ ИМЯ</span><span>Сайты под ключ · Казахстан</span></footer>
+  </div>
+</body>
+</html>
